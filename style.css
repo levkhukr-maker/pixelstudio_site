@@ -15,7 +15,24 @@ body {
     font-family: "Raleway", sans-serif;
 }
 
-/* HEADER */
+.custom-cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: #a855f7;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px #a855f7, 0 0 25px #a855f7;
+    opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body, a, button {
+        cursor: none;
+    }
+}
 
 .header {
     height: 85px;
@@ -25,15 +42,28 @@ body {
     left: 0;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     padding: 0 45px;
     background: #050505;
     border-bottom: 1px solid #222;
     z-index: 100;
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-image {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
 .nav {
     display: flex;
+    align-items: center;
     gap: 40px;
 }
 
@@ -55,14 +85,25 @@ body {
     border: none;
     color: white;
     font-size: 25px;
-    cursor: pointer;
 }
-
-/* MAIN */
 
 main {
     padding: 150px 50px 50px;
     min-height: 100vh;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-content, .hero-image {
+    flex: 1;
+    min-width: 0;
 }
 
 .h4 {
@@ -70,28 +111,24 @@ main {
     font-size: 75px;
     font-weight: 700;
     letter-spacing: -3px;
-    color: white;
-    animation: appear 1s ease forwards;
 }
 
 .h4 span {
     color: #a855f7;
 }
 
-/* LINE */
-
 .line {
     width: 180px;
     height: 2px;
     background: #a855f7;
     margin: 0 25px;
-    animation: appear 1.5s ease forwards;
 }
 
-/* DOWNLOAD BUTTON */
-
-.container {
-    margin: 60px 25px;
+.h4-1 {
+    margin: 35px 25px 30px;
+    font-size: 22px;
+    font-weight: 500;
+    color: #999;
 }
 
 .download-btn {
@@ -101,21 +138,16 @@ main {
     gap: 10px;
     width: 150px;
     height: 43px;
+    margin-left: 25px;
     border-radius: 40px;
     background: #a855f7;
     border: 2px solid #a855f7;
     color: white;
-    font-family: "Raleway", sans-serif;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.download-btn span {
-    font-size: 19px;
+    transition: 0.3s;
 }
 
 .download-btn:hover {
@@ -125,25 +157,97 @@ main {
     transform: translateY(-3px);
 }
 
-/* ANIMATIONS */
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.download-btn span {
+    font-size: 19px;
 }
 
-/* MOBILE */
+.hero-image {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.game-screenshot {
+    width: 100%;
+    max-width: 550px;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid #a855f7;
+    box-shadow: 0 0 30px #a855f733;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.game-screenshot:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px #a855f755;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.preview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.preview-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.preview-overlay img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 1px solid #a855f7;
+    border-radius: 12px;
+    box-shadow: 0 0 35px #a855f755;
+    transform: scale(0.85);
+    transition: 0.3s;
+}
+
+.preview-overlay.active img {
+    transform: scale(1);
+}
+
+.preview-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 42px;
+}
 
 @media (max-width: 650px) {
     .header {
         padding: 0 20px;
+    }
+
+    .logo-image {
+        width: 48px;
+        height: 48px;
     }
 
     .menu-btn {
@@ -159,6 +263,7 @@ main {
         background: #080808;
         padding: 25px;
         flex-direction: column;
+        align-items: flex-start;
         gap: 25px;
         border-bottom: 1px solid #222;
     }
@@ -167,12 +272,57 @@ main {
         display: flex;
     }
 
+    main {
+        padding: 130px 15px 40px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 35px;
+    }
+
     .h4 {
         font-size: 42px;
         letter-spacing: -2px;
     }
 
-    main {
-        padding: 140px 15px 50px;
+    .h4-1 {
+        font-size: 17px;
+    }
+
+    .hero-image {
+        justify-content: center;
+    }
+
+    .game-screenshot {
+        max-width: 450px;
+        height: 350px;
+    }
+
+    .preview-overlay {
+        padding: 15px;
+    }
+
+    .preview-overlay img {
+        max-width: 95%;
+        max-height: 80vh;
+    }
+
+    .preview-close {
+        top: 15px;
+        right: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
 }
