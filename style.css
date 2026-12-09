@@ -1,0 +1,178 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: white;
+    font-family: "Raleway", sans-serif;
+}
+
+/* HEADER */
+
+.header {
+    height: 85px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 45px;
+    background: #050505;
+    border-bottom: 1px solid #222;
+    z-index: 100;
+}
+
+.nav {
+    display: flex;
+    gap: 40px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #888;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #a855f7;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* MAIN */
+
+main {
+    padding: 150px 50px 50px;
+    min-height: 100vh;
+}
+
+.h4 {
+    margin: 25px;
+    font-size: 75px;
+    font-weight: 700;
+    letter-spacing: -3px;
+    color: white;
+    animation: appear 1s ease forwards;
+}
+
+.h4 span {
+    color: #a855f7;
+}
+
+/* LINE */
+
+.line {
+    width: 180px;
+    height: 2px;
+    background: #a855f7;
+    margin: 0 25px;
+    animation: appear 1.5s ease forwards;
+}
+
+/* DOWNLOAD BUTTON */
+
+.container {
+    margin: 60px 25px;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 150px;
+    height: 43px;
+    border-radius: 40px;
+    background: #a855f7;
+    border: 2px solid #a855f7;
+    color: white;
+    font-family: "Raleway", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.download-btn span {
+    font-size: 19px;
+}
+
+.download-btn:hover {
+    background: transparent;
+    color: #c084fc;
+    box-shadow: 0 0 20px #a855f755;
+    transform: translateY(-3px);
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .header {
+        padding: 0 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: #080808;
+        padding: 25px;
+        flex-direction: column;
+        gap: 25px;
+        border-bottom: 1px solid #222;
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .h4 {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    main {
+        padding: 140px 15px 50px;
+    }
+}
