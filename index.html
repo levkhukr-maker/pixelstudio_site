@@ -4,61 +4,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100..900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
-    <title> Pixel Studio </title>
+    <link rel="stylesheet" href="css/style.css">
+    <title>PIXEL STUDIO</title>
 </head>
 <body>
 
-    <div class="custom-cursor"></div>
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">PIXEL<span>.</span></div>
+        <div class="loader-line"><span></span></div>
+        <p>LOADING EXPERIENCE...</p>
+    </div>
 
+    <!-- CURSOR -->
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <!-- HEADER -->
     <header class="header">
         <a href="#home" class="logo">
-            <img src="logo.png" alt="Pixel Studio" class="logo-image">
+            <img src="images/logo.png" alt="Pixel Studio">
         </a>
 
         <nav class="nav" id="nav">
             <a href="#home">Home</a>
-            <a href="#about">About</a>
             <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#downloads">Downloads</a>
+            <a href="#changelog">Changelog</a>
+            <a href="#about">About</a>
         </nav>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div class="header-actions">
+            <button class="theme-btn" id="themeBtn" aria-label="Switch theme">☀</button>
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        </div>
     </header>
 
     <main id="home">
-        <div class="hero">
-            <div class="hero-content">
-                <h4 class="h4 reveal">Pixel Studio<span>.</span></h4>
-                <div class="line reveal"></div>
-                <h4 class="h4-1 reveal">Game created for fun</h4>
 
-                <a class="download-btn reveal"
-                   href="https://github.com/levkhukr-maker/pixel_studio/raw/refs/heads/main/pixel-studio.user.js"
-                   download="pixel-studio.user.js">
-                    <span>↓</span> DOWNLOAD
-                </a>
+        <!-- HERO -->
+        <section class="hero section">
+            <div class="hero-content reveal">
+                <p class="eyebrow">WELCOME TO MY WORLD</p>
+                <h1>PIXEL STUDIO<span>.</span></h1>
+                <div class="line"></div>
+                <p class="hero-description">Game created for fun.</p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="primary-btn">EXPLORE PROJECTS</a>
+                    <a href="#downloads" class="secondary-btn">DOWNLOAD</a>
+                </div>
+
+                <p class="developer">Created by <span>levkhukr-maker</span></p>
             </div>
 
             <div class="hero-image reveal">
-                <img src="Screenshot 2026-12-09 16.16.31.png"
-                     alt="Game screenshot"
-                     class="game-screenshot"
+                <img src="images/Screenshot 2026-12-09 16.16.31.png"
+                     alt="PIXEL STUDIO preview"
                      id="gameScreenshot">
             </div>
-        </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats section reveal">
+            <div class="stat-card">
+                <strong class="counter" data-target="1">0</strong>
+                <span>PROJECTS</span>
+            </div>
+            <div class="stat-card">
+                <strong class="counter" data-target="1">0</strong>
+                <span>RELEASES</span>
+            </div>
+            <div class="stat-card">
+                <strong class="counter" data-target="9">0</strong>
+                <span>UPGRADES PLANNED</span>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section content-section" id="projects">
+            <div class="section-heading reveal">
+                <p class="eyebrow">WHAT I CREATE</p>
+                <h2>My <span>Projects</span></h2>
+                <p>Explore my creations and experiments.</p>
+            </div>
+
+            <div class="project-grid">
+                <article class="project-card reveal">
+                    <div class="project-preview">
+                        <img src="images/Screenshot 2026-12-09 16.16.31.png" alt="PIXEL STUDIO MENU preview">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">USERSCRIPT</span>
+                        <h3>PIXEL STUDIO MENU</h3>
+                        <p>A compact gaming menu with CPS and FPS counters.</p>
+                        <a href="#downloads" class="text-link">View download ↗</a>
+                    </div>
+                </article>
+
+                <article class="project-card reveal">
+                    <div class="project-placeholder">
+                        <span>✦</span>
+                        <p>COMING SOON</p>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">IN DEVELOPMENT</span>
+                        <h3>NEW PROJECT</h3>
+                        <p>More experiments and creations are coming soon.</p>
+                        <a href="#changelog" class="text-link">Latest updates ↗</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- DOWNLOADS -->
+        <section class="section content-section" id="downloads">
+            <div class="section-heading reveal">
+                <p class="eyebrow">GET THE FILES</p>
+                <h2>My <span>Downloads</span></h2>
+                <p>Download the latest available project.</p>
+            </div>
+
+            <div class="download-card reveal">
+                <div class="download-icon">✦</div>
+                <div class="download-info">
+                    <h3>PIXEL STUDIO MENU</h3>
+                    <p>Version 1.2 · JavaScript · Tampermonkey</p>
+                </div>
+                <a class="primary-btn"
+                   href="https://github.com/levkhukr-maker/pixel_studio/raw/refs/heads/main/pixel-studio.user.js"
+                   download="pixel-studio.user.js">
+                    ↓ DOWNLOAD
+                </a>
+            </div>
+        </section>
+
+        <!-- CPS FPS DEMO -->
+        <section class="section content-section" id="demo">
+            <div class="section-heading reveal">
+                <p class="eyebrow">LIVE PERFORMANCE</p>
+                <h2>CPS & <span>FPS Demo</span></h2>
+                <p>Try the click counter and see the animation frame rate.</p>
+            </div>
+
+            <div class="demo-card reveal">
+                <div class="demo-stats">
+                    <div class="demo-stat">
+                        <span>CPS</span>
+                        <strong id="demoCps">0</strong>
+                    </div>
+                    <div class="demo-stat">
+                        <span>FPS</span>
+                        <strong id="demoFps">0</strong>
+                    </div>
+                </div>
+
+                <button class="click-area" id="clickArea">
+                    CLICK HERE!
+                    <small>Click to test your CPS</small>
+                </button>
+
+                <button class="reset-btn" id="resetCps">RESET CPS</button>
+            </div>
+        </section>
+
+        <!-- CHANGELOG -->
+        <section class="section content-section" id="changelog">
+            <div class="section-heading reveal">
+                <p class="eyebrow">WHAT'S NEW</p>
+                <h2>Change<span>log</span></h2>
+                <p>Follow the development of PIXEL STUDIO.</p>
+            </div>
+
+            <div class="timeline">
+                <article class="timeline-item reveal">
+                    <span class="timeline-version">V2.0</span>
+                    <div>
+                        <h3>PIXEL STUDIO 2.0</h3>
+                        <p>New website design, projects, downloads, CPS/FPS demo, themes and more.</p>
+                        <small>December 2026 · Website update</small>
+                    </div>
+                </article>
+
+                <article class="timeline-item reveal">
+                    <span class="timeline-version">V1.2</span>
+                    <div>
+                        <h3>PIXEL STUDIO MENU</h3>
+                        <p>Added CPS and FPS counters to the Tampermonkey menu.</p>
+                        <small>December 2026 · Userscript</small>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section content-section about-section" id="about">
+            <div class="section-heading reveal">
+                <p class="eyebrow">THE DEVELOPER</p>
+                <h2>About <span>Me</span></h2>
+                <p>Creating projects, experimenting with code and building new ideas.</p>
+            </div>
+
+            <div class="about-card reveal">
+                <div class="about-symbol">PS<span>.</span></div>
+                <div>
+                    <h3>levkhukr-maker</h3>
+                    <p>Developer of PIXEL STUDIO.</p>
+                    <a href="https://github.com/levkhukr-maker" target="_blank" rel="noopener noreferrer" class="text-link">
+                        Visit my GitHub ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
+    <!-- SCREENSHOT PREVIEW -->
     <div class="preview-overlay" id="previewOverlay">
-        <button class="preview-close" id="previewClose">×</button>
+        <button class="preview-close" id="previewClose" aria-label="Close preview">×</button>
         <img src="" alt="Screenshot preview" id="previewImage">
     </div>
 
-    <script src="script.js"></script>
+    <!-- BACK TO TOP -->
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#home" class="footer-logo">PIXEL<span>.</span></a>
+        <p>© 2026 PIXEL STUDIO. Created by levkhukr-maker.</p>
+        <a href="https://github.com/levkhukr-maker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
